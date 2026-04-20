@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link href="style.css" rel="stylesheet">
+
+    <!-- Roboto Font -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Patrick+Hand&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <!-- Roboto Font -->
+
+    <!-- Young Serif Font -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Patrick+Hand&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Young+Serif&display=swap" rel="stylesheet">
+    <!-- Young Serif Font -->
+
+</head>
+
+<body>
+    <section class="page-column-grid count-down-grid">
+        <div class="nav-sec">
+            <a class="nav-btn btn-1">
+                <img src="back arrow icon.png" alt="Back arrow icon">
+            </a>
+            
+            <!-- <button class="nav-btn btn-2">
+                <img src="volume-icon.png" alt="Volume Icon">
+            </button> -->
+        </div>
+        <section class="count-down-content">
+            <h2 class="topic-header timer-header">Starting In...</h2>
+            <p class="countdown"></p>
+        </section>
+
+    </section>
+
+    <!-- <div class="volume-settings"></div> -->
+
+    <script src="howler.min.js"></script>
+    <script defer type="module">
+
+        /* import {displayVolumeControl, volumeControl} from "./control.js"; */
+        import {soundManager} from "./sound.js";
+
+        const backArrow = document.querySelector(".btn-1");
+        backArrow.addEventListener( "click", (e) => {
+            e.preventDefault();
+            soundManager.ui.navigate.play();
+
+            setTimeout(
+                () => {
+                    window.location.href = "instructions-page.html";
+                }, 1200
+            )
+        });
+
+        const countDown = document.querySelector(".countdown");
+
+        let time = 3;
+
+        const timer = setInterval(
+             ()=> {
+
+                soundManager.ui.countdown.play()
+                console.log(time)
+
+                countDown.textContent = time;
+
+
+            if ( time <= 0 ) {
+
+                clearInterval(timer);
+                soundManager.ui.countdown.volume(0);
+                soundManager.ui.go.play();
+                countDown.textContent = "GO!!"
+
+                const myEvent = new Event("startQuiz");
+                document.dispatchEvent(myEvent);
+            }
+
+            time = time - 1;
+            }, 1000 
+        );
+
+        document.addEventListener ("startQuiz", () => {
+
+            setTimeout( () => {
+                window.location.href = "quiz page.html";
+            }, 2000);
+         }); 
+    </script>
+</body>
+</html>

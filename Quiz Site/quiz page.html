@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link href="style.css" rel="stylesheet">
+
+    <!-- Roboto Font -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Patrick+Hand&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <!-- Roboto Font -->
+
+    <!-- Young Serif Font -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Patrick+Hand&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Young+Serif&display=swap" rel="stylesheet">
+    <!-- Young Serif Font -->
+</head>
+<body>
+    <section class="page-column-grid quiz-page-grid">
+
+        <div class="timer-section">
+            
+            <svg class="circ">
+                <circle cx="32.5px" cy="32.5px" r="27.5px" stroke-width="5px" fill="none" stroke="#A2D6F9" stroke-dasharray = "172.79"/>
+                <circle cx="32.5px" cy="32.5px" r="27.5px" stroke-width="5px" fill="none" stroke="#FCF300" stroke-dasharray = "172.79" stroke-dashoffset= "" class="count-down-circle" style="transform: rotate(-90deg); transform-origin: center;"/>
+                <circle cx="32.5px" cy="5px" r="5.5px" fill="#FCF300" class="small-circle"/>
+                <text x="25px" y="38px" fill="white" class="ten-second-timer">10</text>
+            </svg>
+
+            <svg class="rec" viewBox="0 0 486 30">
+                <rect width="486" height="30" fill="#D9D9D9" rx="12"/>
+                <rect class="progress-bar" width="486" height="30" fill="#FCF300" rx="12"/>
+            </svg>
+                <button class="pause-button">
+                    <img src="pause-icon.png" alt="Pause pause-icon"/>
+                </button>
+        </div>
+
+        <h3 class="quiz"></h3>
+
+        <div class="answer-cards-sec">
+
+            <button class="answer-btn opt-1 option"></button>
+
+            <button class="answer-btn opt-2 option"></button>
+
+            <button class="answer-btn opt-3 option"></button>
+
+            <button class="answer-btn opt-4 option"></button>
+
+        </div>
+    
+    <div class="pause-overlay"></div>
+    <section class="pause-screen"></section>
+    
+    <!-- <div class="volume-settings"></div> -->
+    
+    <script src="howler.min.js"></script>
+    <script src="quiz logic.js" type="module" defer></script>
+</body>
+</html>

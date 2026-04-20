@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link href="style.css" rel="stylesheet">
+
+    <!-- Roboto Font -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Patrick+Hand&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <!-- Roboto Font -->
+
+    <!-- Young Serif Font -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Patrick+Hand&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Young+Serif&display=swap" rel="stylesheet">
+    <!-- Young Serif Font -->
+</head>
+<body>
+    <section class="finish-screen">
+        <section class="finish-quiz-screen">
+            <h2 class="finish-screen-header"></h2>
+
+            <div class="finish-screen-content">
+                <span><span class="content-title">Score</span> <span class="score"></span></span>
+                <span><span class="content-title">Time</span> <span class="play-time"></span></span>
+            </div>
+
+            <nav class="finish-nav" >
+
+                <a class="finish-screen-btn restart-btn">
+                    <img src="restart icon.png" alt="Restart button icon">
+                </a>
+
+                <a class="finish-screen-btn quit-btn">
+                    <img src="quit icon.png" alt="Quit button icon">
+                </a>
+
+            </nav>
+        </section>
+    </section>
+
+    <script src="howler.min.js"></script>
+    <script type="module" defer>
+
+        import { restartQuiz, quitQuiz} from "./control.js"
+        import {soundManager} from "./sound.js";
+
+        const endGameComments = ["Excellent!!!", "Not bad!", "Keep trying!"];
+        const correctAnswers = localStorage.getItem("correctAnswers");
+        const gameTime = localStorage.getItem("gameTime");
+        
+        const score = document.querySelector(".score");
+        const time = document.querySelector(".play-time");
+        const comment = document.querySelector(".finish-screen-header");
+
+        function timeConvert(seconds) {
+            const mins = Math.floor( seconds / 60 );
+            const secs = seconds % 60;
+
+            return `${mins}:${secs}`;
+        };
+
+        const scoreResponse = soundManager.backGroundMusic.gameEnd;
+
+        if ( correctAnswers > 7 && correctAnswers <=10 ) {
+            scoreResponse.excellent.volume(0);
+            scoreResponse.excellent.fade(0, 0.3, 1000);
+            scoreResponse.excellent.play();
+            comment.textContent = endGameComments[0];
+            
+        } else if ( correctAnswers > 4 && correctAnswers <=7) {
+            scoreResponse.notBad.volume(0);
+            scoreResponse.notBad.fade(0, 0.3, 1000);
+            scoreResponse.notBad.play();
+            comment.textContent = endGameComments[1];
+
+        } else if ( correctAnswers >= 0 && correctAnswers <= 4 ) {
+            scoreResponse.keepTrying.volume(0);
+            scoreResponse.keepTrying.fade(0, 0.3, 1000);
+            scoreResponse.keepTrying.play();
+            comment.textContent = endGameComments[2];
+
+        };
+
+        score.textContent = correctAnswers;
+        time.textContent = timeConvert(gameTime);
+
+
+        const restartButton = document.querySelector(".restart-btn");
+        const quitButton = document.querySelector(".quit-btn");
+
+        restartButton.addEventListener( "click", (e) => {
+            soundManager.ui.navigate.play();
+            restartQuiz();
+        });
+
+        quitButton.addEventListener( "click", (e) => {
+            soundManager.ui.navigate.play();
+            quitQuiz();
+        });
+
+        /* document.addEventListener("DOMContentLoaded", (e) => {
+            
+            const finishPageBgm = soundManager.backGroundMusic.gameEnd;
+            finishPageBgm.play();
+        }); */
+    </script>
+</body>
+</html>
